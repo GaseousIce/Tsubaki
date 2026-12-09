@@ -1,77 +1,89 @@
 {
-  "version": 1,
   "skills": {
     "ponytail": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
       "skillPath": "skills/ponytail/SKILL.md",
-      "computedHash": "491ccdc2c13a29cebabbac6bbe37f39e2e21ddff890c0b3fcf83b53b05dcc5c8"
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
     },
     "ponytail-audit": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
       "skillPath": "skills/ponytail-audit/SKILL.md",
-      "computedHash": "0406899b920175367e43ca6bf3c2e5b9ba676a9bcf1fe35b57dc75fd15cfa1e2"
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
     },
     "ponytail-debt": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
       "skillPath": "skills/ponytail-debt/SKILL.md",
-      "computedHash": "8e7448ee88cb22234f73d1b9b8ad5f815ee32bc33ada062281b9723a961e6d92"
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
     },
     "ponytail-gain": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "8dc7d5a5314e0720ff2e2b740486314b4607765181ede820f6b7e86a3d5fd814",
       "skillPath": "skills/ponytail-gain/SKILL.md",
-      "computedHash": "88b962b5a1af59f7a663c4f219763bbdc9ac1983ff428186d0e69d43fe8e3753"
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
     },
     "ponytail-help": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "decfe28950443ddc04cf06badab1ebe325d149bc7dccdd3ce43ff8be27d92103",
       "skillPath": "skills/ponytail-help/SKILL.md",
-      "computedHash": "52565f3dc387c320ca6da9dc3a73e5a9abddc7a28f8a3c944d25009db2eaaa9c"
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
     },
     "ponytail-review": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "fe7b781db99ce79d931cdc798b3fbccd84b82538de4a3fc5f6d9d466946d1458",
       "skillPath": "skills/ponytail-review/SKILL.md",
-      "computedHash": "d68b62a2fb83972ca8a9f7f20851baf6563bb7908bc81002214c6c1141486c25"
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
     },
     "python-anti-patterns": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "9a98a1ddf7517582a43d9d27e3c84c3e3763791bb1f38926f1fe9bf49ad8e33a",
       "skillPath": "plugins/python-development/skills/python-anti-patterns/SKILL.md",
-      "computedHash": "6aad22ecbc1546927f2d2c6cac7ac793aa8256a6b47ded75d8c628c5fe491259"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "python-design-patterns": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "bb31c26764cb2bf8f19955e1610e8102509cb1569e1575a413ffb3ada23a3c16",
       "skillPath": "plugins/python-development/skills/python-design-patterns/SKILL.md",
-      "computedHash": "44976b88bb4b7e4a6ee51850a756e430edc68d5f65f0a7a083ea2d9bb0281237"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "python-error-handling": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "1f1da6dd6e89c36d28660728512bcb93b17d4f210ddfa727e1b519147fea20b9",
       "skillPath": "plugins/python-development/skills/python-error-handling/SKILL.md",
-      "computedHash": "f584c575cae258110b6ab249fdce5301eed101d7001caa21510c99fb36f23e9c"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "python-performance-optimization": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "81a1369058d4089e208104bbfc384cd73eb6b62d654bda87cf33cb97ea296ccd",
       "skillPath": "plugins/python-development/skills/python-performance-optimization/SKILL.md",
-      "computedHash": "393407ad12fa7c847db0e77935783908f394b883efc05442e886ad70f9fa34f5"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "python-testing-patterns": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "8113c05a831d4872c9294b0df26a335c09af423ee2e23d8b9b6817b300d96796",
       "skillPath": "plugins/python-development/skills/python-testing-patterns/SKILL.md",
-      "computedHash": "f4de9bdbf2db1c1f8e8211e6af463ad49956f15aa604e2f08ae716c71e71f64b"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "python-type-safety": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "f993e4c721397568ebfa3f40693c768470c10bf5966fc0aa071925eaa3b61918",
       "skillPath": "plugins/python-development/skills/python-type-safety/SKILL.md",
-      "computedHash": "6162b7a7f1c86888a818833eb4801e348a85fc59a5f15125542ae2d89db67b5a"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
