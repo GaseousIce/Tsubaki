@@ -27,7 +27,8 @@ Supported actions are `timeout`, `kick`, `ban`, and `warn`. Defaults are enabled
 | `/hello` | None | Say hello to Tsubaki. |
 | `/ping` | None | Check bot latency. |
 | `/ask <question>` | None | Ask Groq with a 1 request / 5 second per-user cooldown. Disabled when `GROQ_API_KEY` is missing. |
-| `/clear [limit] [user] [bots_only]` | Manage Messages | Delete messages in the current channel with optional filters. |
+| `/clear` | Manage Messages | Clear the latest 100 messages in the current channel. |
+| `/autoclear` | Administrator | Open the dashboard to choose channels and the daily purge time (default 03:00 UTC, up to 100 messages each). |
 | `/test <message_id>` | Manage Messages | Inspect a message by ID or link and safely log its threat status, embed summaries, and attachment previews to the log channel without taking punitive action. |
 | `/setup` | Administrator | Run database, blacklist, role, permission, action, and alert-channel checks. |
 | `/antiphishing settings` | Administrator | Open interactive anti-phishing settings dashboard (action, timeout duration, roles, alert channels, custom DM). |
@@ -35,7 +36,7 @@ Supported actions are `timeout`, `kick`, `ban`, and `warn`. Defaults are enabled
 
 ### Optional automation
 
-- Set `CLEAR_CHANNEL_ID` to purge that channel every day at 3:00 AM.
+- Use `/autoclear` to pick channels and the daily purge time (defaults to 03:00 UTC); the selection is stored per guild in the database.
 - Set `PORT` to start the HTTP healthcheck server on `/` and `/health` for Render.
 - Set `GROQ_MODEL` to override the model in `config.toml` for `/ask`.
 
@@ -64,7 +65,6 @@ TURSO_AUTH_TOKEN=your-token
 # Optional
 GROQ_API_KEY=your-groq-key
 GROQ_MODEL=openai/gpt-oss-120b
-CLEAR_CHANNEL_ID=123456789012345678
 PORT=10000
 ```
 
@@ -132,7 +132,7 @@ Tsubaki/
 1. Push your fork to GitHub.
 2. Create a Render Blueprint from `render.yaml`.
 3. Add `DISCORD_TOKEN`, `TURSO_DATABASE_URL`, and `TURSO_AUTH_TOKEN`.
-4. Optionally add `GROQ_API_KEY`, `GROQ_MODEL`, and `CLEAR_CHANNEL_ID`.
+4. Optionally add `GROQ_API_KEY` and `GROQ_MODEL`.
 5. Deploy.
 
 Render uses `/health` as the healthcheck path. File logs in `logs/logs.log` are local/ephemeral on Render, so use Render logs for live debugging.

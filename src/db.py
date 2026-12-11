@@ -124,6 +124,8 @@ async def migrate() -> None:
                         raise
 
 
+DEFAULT_AUTO_CLEAR_HOUR_UTC = 3
+
 DEFAULT_GUILD_CONFIG = {
     "enabled": True,
     "action": "timeout",
@@ -132,6 +134,8 @@ DEFAULT_GUILD_CONFIG = {
     "mod_roles": [],
     "dm_message": None,
     "bypass_role": 0,
+    "auto_clear_channels": [],
+    "auto_clear_hour_utc": DEFAULT_AUTO_CLEAR_HOUR_UTC,
 }
 
 
@@ -212,6 +216,45 @@ async def update_guild_config(guild_id: int, **kwargs) -> dict:
         cfg.update(kwargs)
         await set_guild_config(guild_id, cfg)
         return copy.deepcopy(cfg)
+
+
+async def get_auto_clear_targets() -> list[tuple[int, list[int], int]]:
+    """Return (guild_id, channel_ids, hour_utc) for every guild with auto-clear channels.
+
+    Queries guild_configs directly instead of the config cache because the cache is
+    populated lazily per guild, while the hourly task must discover every target.
+    Missing or malformed hours fall back to DEFAULT_AUTO_CLEAR_HOUR_UTC.
+    """
+    db = await get_db()
+    rows = await db.execute("SELECT guild_id, config FROM guild_configs")
+    targets: list[tuple[int, list[int], int]] = []
+    for row in rows.rows or []:
+        try:
+            guild_id = int(row[0])
+            stored = json.loads(row[1])
+        except (TypeError, ValueError) as exc:
+            logger.warning("Skipping invalid guild_configs row for auto-clear: %s", exc)
+            continue
+        if not isinstance(stored, dict):
+            logger.warning("Skipping non-dict config for auto-clear in guild %s", row[0])
+            continue
+        raw_channels = stored.get("auto_clear_channels")
+        if not isinstance(raw_channels, list):
+            continue
+        channels: list[int] = []
+        for value in raw_channels:
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                continue
+            if value not in channels:
+                channels.append(value)
+        if not channels:
+            continue
+        hour = stored.get("auto_clear_hour_utc", DEFAULT_AUTO_CLEAR_HOUR_UTC)
+        if isinstance(hour, bool) or not isinstance(hour, int) or not 0 <= hour <= 23:
+            logger.warning("Invalid auto-clear hour for guild %s; using default", guild_id)
+            hour = DEFAULT_AUTO_CLEAR_HOUR_UTC
+        targets.append((guild_id, channels, hour))
+    return targets
 
 
 # --- Detection log / stats ---

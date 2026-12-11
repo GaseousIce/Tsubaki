@@ -465,7 +465,7 @@ class TestChannelClear:
         await mod.send(channel, "message two")
         await mod.send(channel, "message three")
 
-        result = await mod.slash(channel, "clear", limit=10)
+        result = await mod.slash(channel, "clear")
 
         content = result.followups[0].content if result.followups else ""
         assert "Successfully cleared" in content

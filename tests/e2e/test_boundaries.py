@@ -67,7 +67,7 @@ class TestTier2BoundaryCases:
 
         await alice.send(channel, "Normal chat message")
 
-        result = await alice.slash(channel, "clear", limit=5)
+        result = await alice.slash(channel, "clear")
         assert result.response is not None
         assert "Manage Messages permission" in result.response.content
 
@@ -80,7 +80,7 @@ class TestTier2BoundaryCases:
         mod = create_mod_member(simcord_env, guild, "mod", manage_messages=True)
 
         # Discord API raises HTTPException on bulk deletes of messages older than 14 days
-        with patch("channel_clear.purge_channel", new_callable=AsyncMock, return_value=None):
+        with patch("channel_clear.purge_channel", new_callable=AsyncMock, return_value=(None, "forbidden")):
             result = await mod.slash(channel, "clear")
 
         assert result.followups
@@ -116,23 +116,6 @@ class TestTier2BoundaryCases:
 
         assert len(channel.history()) == 0
         assert alice.member.timed_out_until is not None
-
-    async def test_boundary_clear_limits_boundaries(self, simcord_env):
-        """Purging at lower boundary (limit=1) correctly deletes exactly one message."""
-        guild = simcord_env.create_guild()
-        channel = guild.create_text_channel("chat")
-        mod = create_mod_member(simcord_env, guild, "mod", manage_messages=True)
-        alice = create_regular_member(simcord_env, guild, "alice")
-
-        await alice.send(channel, "Message 1")
-        await alice.send(channel, "Message 2")
-        await alice.send(channel, "Message 3")
-
-        result = await mod.slash(channel, "clear", limit=1)
-
-        assert result.followups
-        assert "Successfully cleared **1** messages" in result.followups[0].content
-        assert len(channel.history()) == 2
 
     async def test_boundary_embed_url_extraction_author_and_attachments(self, simcord_env, official_domains):
         """Extract URLs correctly from embed author URL and attachment descriptions."""

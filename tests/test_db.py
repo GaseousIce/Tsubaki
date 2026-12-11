@@ -325,6 +325,63 @@ class TestCustomBlocklist:
         assert call_args[0][1] == ("evil.com",)
 
 
+class TestAutoClearTargets:
+    async def test_default_config_uses_default_hour(self):
+        assert db.DEFAULT_GUILD_CONFIG["auto_clear_channels"] == []
+        assert db.DEFAULT_GUILD_CONFIG["auto_clear_hour_utc"] == db.DEFAULT_AUTO_CLEAR_HOUR_UTC == 3
+
+    async def test_returns_configured_channels_and_hours(self, mock_db):
+        mock_db.execute.return_value = make_mock_rows(
+            [
+                ("1", json.dumps({"auto_clear_channels": [10, 11], "auto_clear_hour_utc": 5})),
+                ("2", json.dumps({"enabled": True})),
+                ("3", json.dumps({"auto_clear_channels": []})),
+                ("4", json.dumps({"auto_clear_channels": [40]})),
+            ]
+        )
+        assert await db.get_auto_clear_targets() == [(1, [10, 11], 5), (4, [40], 3)]
+
+    async def test_invalid_hours_fall_back_to_default(self, mock_db):
+        mock_db.execute.return_value = make_mock_rows(
+            [
+                ("1", json.dumps({"auto_clear_channels": [10], "auto_clear_hour_utc": 24})),
+                ("2", json.dumps({"auto_clear_channels": [20], "auto_clear_hour_utc": -1})),
+                ("3", json.dumps({"auto_clear_channels": [30], "auto_clear_hour_utc": True})),
+                ("4", json.dumps({"auto_clear_channels": [40], "auto_clear_hour_utc": "5"})),
+            ]
+        )
+        assert await db.get_auto_clear_targets() == [
+            (1, [10], 3),
+            (2, [20], 3),
+            (3, [30], 3),
+            (4, [40], 3),
+        ]
+
+    async def test_filters_invalid_channel_values(self, mock_db):
+        mock_db.execute.return_value = make_mock_rows(
+            [("1", json.dumps({"auto_clear_channels": [0, -5, True, "x", 7, 7, 8]}))]
+        )
+        assert await db.get_auto_clear_targets() == [(1, [7, 8], 3)]
+
+    async def test_skips_corrupt_rows(self, mock_db):
+        mock_db.execute.return_value = make_mock_rows(
+            [
+                ("1", "{broken"),
+                ("not-an-int", json.dumps({"auto_clear_channels": [5]})),
+                ("2", json.dumps([1, 2, 3])),
+                ("3", json.dumps({"auto_clear_channels": [9]})),
+            ]
+        )
+        assert await db.get_auto_clear_targets() == [(3, [9], 3)]
+
+    async def test_reads_database_not_cache(self, mock_db):
+        db._config_cache[1] = {"auto_clear_channels": [99]}
+        mock_db.execute.return_value = make_mock_rows([])
+
+        assert await db.get_auto_clear_targets() == []
+        assert db._config_cache[1]["auto_clear_channels"] == [99]
+
+
 class TestConfigCache:
     async def test_cache_hits_on_subsequent_reads(self, mock_db):
         stored = json.dumps({"enabled": False, "action": "ban"})

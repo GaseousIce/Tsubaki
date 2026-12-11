@@ -21,7 +21,7 @@ uv run pytest -m "not network" -q
 
 ## Setup
 
-Copy `.env.example` → `.env`. Required: `DISCORD_TOKEN`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`. Optional: `GROQ_API_KEY` (enables `/ask`), `CLEAR_CHANNEL_ID` (enables daily 3AM auto-clear), `PORT` (starts healthcheck server at `/health`). `GROQ_MODEL` env var overrides `config.toml` model.
+Copy `.env.example` → `.env`. Required: `DISCORD_TOKEN`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`. Optional: `GROQ_API_KEY` (enables `/ask`), `PORT` (starts healthcheck server at `/health`). `GROQ_MODEL` env var overrides `config.toml` model. Auto-clear channels and their daily purge hour (default 03:00 UTC) are configured in Discord via `/autoclear` and stored per guild in the DB.
 
 Missing Turso vars crash at startup (`ValueError`). Missing Groq key gracefully disables `/ask`.
 
@@ -33,7 +33,7 @@ Missing Turso vars crash at startup (`ValueError`). Missing Groq key gracefully 
 - `src/config.py` — `AppConfig.load()` reads `config.toml` for `[anti_phishing]` and `[groq]` sections. Pure dataclasses.
 - `src/db.py` — Turso/libsql client. `migrate()` creates 4 tables (`guild_configs`, `detection_log`, `custom_blocklist`, `typosquat_patterns`) and dynamically migrates `content` and `attachments` columns on `detection_log`. In-memory guild config cache with eviction. `log_detection()` stores full message text and attachment URLs. Must be called first in `setup_hook()`.
 - `src/groq_service.py` — `GroqAskService` wraps `AsyncGroq`. Temp 0.8, max 500 tokens. Anime-girl personality system prompt. Model priority: `GROQ_MODEL` env var > constructor arg > config.toml > default `openai/gpt-oss-120b`.
-- `src/channel_clear.py` — `/clear` slash command (Manage Messages, optional `limit`, `user`, `bots_only` filters) + optional daily auto-clear at 3AM (via `CLEAR_CHANNEL_ID`). Uses `tasks.loop`.
+- `src/channel_clear.py` — `/clear` slash command (Manage Messages, clears the latest 100 messages, no options) + `/autoclear` dashboard (administrator) storing `auto_clear_channels` and `auto_clear_hour_utc` (default 03:00 UTC) per guild in `guild_configs`; an hourly `tasks.loop` purges channels whose configured hour matches (100 messages max).
 - `src/anti_phishing/` — 5 files:
   - `__init__.py` — `setup()` registers `on_message` listener, `on_ready` / `on_guild_join` lifecycle handlers, periodic background tasks (`prune_rate_limits`, `refresh_blacklist`, `recover_database`), and `/antiphishing` command group (`settings`, `stats`); `fetch_official_blacklist()` fetches from discord-phishing-links GitHub repo with exponential backoff.
   - `actions.py` — detection pipeline execution: immediate message deletion, DB logging with content and attachment metadata, user recovery DM, punishment execution (`timeout`/`kick`/`ban`/`warn`), and moderator alerts with message previews, embed summaries, and attachment metadata evidence. `PhishingAlertView` provides interactive action buttons (Pardon User, Ban User, Allow URL).

@@ -67,9 +67,9 @@ class TestTier3CrossFeatureCombinations:
 
         await alice.send(channel, "Untouchable message")
 
-        # Mock purge_channel returning None as happens when bot lacks permissions
-        with patch("channel_clear.purge_channel", new_callable=AsyncMock, return_value=None):
-            result = await mod.slash(channel, "clear", limit=5)
+        # Mock purge_channel returning a permission error as happens when bot lacks permissions
+        with patch("channel_clear.purge_channel", new_callable=AsyncMock, return_value=(None, "forbidden")):
+            result = await mod.slash(channel, "clear")
 
         assert result.followups
         assert "❌ I don't have permission to delete messages here." in result.followups[0].content

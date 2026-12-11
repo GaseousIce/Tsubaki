@@ -17,7 +17,7 @@ Ruff in `ruff.toml`: 120 width, double quotes, 4-space indent, lint E/F/I.
 
 ## Env
 
-Copy `.env.example` → `.env`. Required: `DISCORD_TOKEN`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`. Optional: `GROQ_API_KEY` (enables `/ask`), `GROQ_MODEL` (overrides config.toml model), `CLEAR_CHANNEL_ID` (daily 3AM auto-clear), `PORT` (healthcheck at `/health`).
+Copy `.env.example` → `.env`. Required: `DISCORD_TOKEN`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`. Optional: `GROQ_API_KEY` (enables `/ask`), `GROQ_MODEL` (overrides config.toml model), `PORT` (healthcheck at `/health`). Auto-clear channels and hour are configured in Discord with `/autoclear` and stored per guild in the DB.
 
 Missing Turso vars crash at startup. Missing Groq key gracefully disables `/ask`.
 
@@ -29,7 +29,7 @@ Missing Turso vars crash at startup. Missing Groq key gracefully disables `/ask`
 - `config.py` — `AppConfig.load()` reads `config.toml`.
 - `db.py` — Turso/libsql client. `migrate()` creates 4 tables (`guild_configs`, `detection_log`, `custom_blocklist`, `typosquat_patterns`) and migrates `content` and `attachments` columns on `detection_log`. In-memory config cache with eviction.
 - `groq_service.py` — `GroqAskService` wraps `AsyncGroq`. Temp 0.8, max 500 tokens. Anime-girl system prompt.
-- `channel_clear.py` — `/clear` command (supports `limit`, `user`, `bots_only`) + daily 3AM auto-clear via `tasks.loop`.
+- `channel_clear.py` — `/clear` command (clears the latest 100 messages, no options) + `/autoclear` dashboard writing per-guild channel ids and purge hour (default 03:00 UTC) to `guild_configs`; an hourly `tasks.loop` purges due channels.
 - `anti_phishing/` — 5 files:
   - `__init__.py`: setup, event listeners, background tasks (`prune_rate_limits`, `recover_database`), command group (`settings`, `stats`).
   - `actions.py`: detection handling, attachment metadata extraction, user DM, punishment (`timeout`/`kick`/`ban`/`warn`), mod alerts with content & embed previews, interactive buttons (`PhishingAlertView`).
